@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteX 🌱 – Rescue Receipt</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="pickup.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html" class="logo">
+                        <img src="assests/whitelogo.png" alt="logo" height="30px">
+                    </a></li>
+                <li><span class="line">|</span></li>
+                <li><a href="index.html"><span>Home</span></a></li>
+                <li><a href="index.html#solutions"><span>Solutions</span></a></li>
+                <li><a href="index.html#about"><span>About</span></a></li>
+            </ul>
+            <a href="index.html" class="cta-btn">
+                <span>Back to Store</span>
+                <div class="progress"></div>
+            </a>
+        </nav>
+    </header>
+    <section class="gallery sect-3">
+        <div class="sect-3-1">
+            <span> Order Summary</span>
+            <span style="font-size: 2.7rem;">Billing</span>
+
+        </div>
+        <!-- ── Gallery Container (Amber Glow layout) ── -->
+        <div class="gallery-container for-order">
+
+            <!-- Sidebar -->
+            <aside class="gallery-sidebar flex-col">
+                <span>/01</span>
+                <span class="gallery-sidebar__title" style="white-space: pre-wrap;">Save<br> Food</span>
+                <span class="gallery-sidebar__desc">Rescue surplus meals from restaurants near you at up to
+                    70%
+                    off — save money, reduce waste, eat well.</span>
+                <a href="/" class="hero-btn chg1">
+                    <div class="progress "> </div>
+                    Explore More
+                    <span class="arrow2"><img src="trusted-icons/bkarrow.png" width="20px"></span>
+                </a>
+
+            </aside>
+
+            <!-- Product Grid -->
+            <main class="products-grid" id="card-grid">
+
+                <div class="pr-card1 pr-card" data-category="veg">
+                    <img src="Cardlist/card1.png" alt="Amber Blaze Classic Tee" class="pr-card-image">
+                    <div class="pickup-windw">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.7" stroke-linecap="round"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="12" x2="12" y2="7" />
+                            <line x1="12" y1="12" x2="16" y2="12" />
+                        </svg>
+                        <p>8:30 – 9:00 PM</p>
+
+                    </div>
+
+                    <!-- Hover overlay that rises from bottom -->
+                    <div class="hover-overlay img-change"></div>
+                    <div class="arrow-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </div>
+
+                    <div class="pr-card-content">
+                        <div class="pr-card-header">
+                            <div class="pr-card-title">The Green Kitchen<br>Magic Bag</div>
+                            <div class="stars">★★★★★</div>
+                        </div>
+
+                        <div class="pr-card-footer">
+                            <div class="foot-2">
+                                <div class="timer-card">
+                                    <svg class="progress-ring" viewBox="0 0 64 64">
+                                        <circle class="bg" cx="32" cy="32" r="28" />
+                                        <circle class="progress" id="progressCircle" cx="32" cy="32" r="28" />
+                                    </svg>
+                                    <div class="timer" id="countdown">24m 0s</div>
+                                </div>
+                            </div>
+                            <div class="foot-1">
+                                <span class="product-card__original"> <del>₹450 </del></span>
+                                <span class="product-card__price  price">₹149</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row-top fade">
+
+                    <!-- Right: Order Summary Table -->
+                    <div class="rc order-summary">
+                        <div class="order-summary__title" id="t-ordid">Order Summary</div>
+                        <div class="order-row">
+                            <span class="order-row__label">Restaurant</span>
+                            <span class="order-row__value" id="t-name">The Green Kitchen</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">Rescue ID</span>
+                            <span class="order-row__value" id="t-rid">—</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">Original Value</span>
+                            <span class="order-row__value order-row__value--strike" id="t-original">₹450</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">Magic Bag Price</span>
+                            <span class="order-row__value" id="t-price">₹149</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">You Save</span>
+                            <span class="order-row__value order-row__value--green" id="t-savings">₹301
+                                (67%)</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">Distance</span>
+                            <span class="order-row__value" id="t-distance">0.8 km</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-row__label">Pickup Window</span>
+                            <span class="order-row__value" id="t-window">9:00 -10:00 PM</span>
+                        </div>
+                        <div class="order-total">
+                            <div class="left-p">
+                                <span class="order-total__label">Total</span>
+                                <span class="order-total__value" id="t-total">- ₹149</span>
+                            </div>
+                            <div class="right-p">
+                                <!-- Pay Button -->
+                                <button class="hero-btn chg1 width-btn no-bdr" id="btn-pay-now">
+                                    <div class="progress "> </div>
+                                    Pay
+                                    <span class="arrow2"><img src="trusted-icons/bkarrow.png" width="20px"></span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <div class="receipt-body">
+        <div class="receipt-wrap">
+
+            <!-- Label -->
+            <div class="fade" style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="receipt-label " style="letter-spacing: -1.4px;font-size: 2.9rem;">Location</span>
+                <span style="font-size: 2.3rem;">Direction</span>
+            </div>
+
+            <!-- ROW 2: Map (full width) -->
+            <div class="rc map-block fade">
+                <div id="pickup-map"></div>
+                <div class="map-bar">
+                    <div class="map-bar__address" id="map-address">42 Linking Road, Bandra West, Mumbai
+                    </div>
+                    <button class="hero-btn chg1 btn-dir no-bdr" onclick="getDirections()">
+                        <div class="progress "> </div>
+                        Get Started
+                        <span class="arrow2"><img src="trusted-icons/bkarrow.png" width="20px"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 3: QR + Image -->
+            <div class="row-bottom fade">
+                <div class="rc qr-block" id="main-qr-block">
+                    <div class="qr-id" id="qr-title">#WX-9421</div>
+                    <div class="qr-hint">Show this QR at the restaurant counter</div>
+                    <img src="trusted-icons/qr.png" style="width:14rem;">
+                </div>
+                <div class="rc hero-img-block">
+                    <img src="assests/bg.webp" alt="Rescued Food Bag">
+                    <h2 style="z-index: 20; position: absolute;">The Future of Impact Awaits</h2>
+                </div>
+            </div>
+
+        </div><!-- /.receipt-wrap -->
+    </div><!-- /.receipt-body -->
+
+    <!-- Payment / QR Modal -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal-card">
+            
+            <!-- Step 1: Loading -->
+            <div class="modal-loader active" id="modal-spinner">
+                <div class="spinner"></div>
+                <div class="loading-text">Processing Payment...</div>
+            </div>
+
+            <!-- Step 2: Success -->
+            <div class="modal-success" id="modal-qr">
+                <div class="success-icon"><svg viewBox="0 0 24 24" width="100" height="100" xmlns="http://www.w3.org">
+    <circle cx="12" cy="12" r="10" fill="#ccffcc" stroke="#009900" stroke-width="1.6"/>
+    <path d="M8 12.5l2.5 2.5l5.5 -5.5" fill="none" stroke="#009900" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+                <div class="success-title">Payment Successful!</div>
+                <button class="hero-btn chg1 no-bdr" onclick="document.getElementById('payment-modal').classList.remove('active');" style="margin-top:0; width:100%; border-radius:12px;"><img src="trusted-icons/qr.png" style="width:2rem;"></button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <a href="/" class="footer-logo">
+                    <img src="trusted-icons/footerlogo.png" alt="logo">
+                </a>
+                <p>Transform surplus food into local impact with a smart recovery network</p>
+                <div class="footer-credit">
+                    Created by <span>Harish</span>
+                </div>
+            </div>
+
+            <!-- Sections Column -->
+            <div class="footer-col">
+                <h3>Sections</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Impact</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Socials Column -->
+            <div class="footer-col">
+                <h3>Socials</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Terms & Policy</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Accessability</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <!-- Duplicate the text multiple times for seamless looping -->
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <!-- Duplicate again to ensure smooth infinite scroll -->
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+                <span class="marquee-text">wastex</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="custom-cursor"></div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="pickup.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
